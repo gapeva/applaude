@@ -1,23 +1,18 @@
 # Papri report
 
 App: https://github.com/gapeva/applaude
-Test #65, 06 December 2026.
+Test #67, 06 December 2026.
 
 ## In short
 
 - Health score: 88 out of 100.
 - Problems found: 2 (0 must fix now, 2 fix soon, 0 nice to fix).
-- Fixed by Papri: 1, 0 of them merged into your main branch.
-- Still open: 1.
+- Fixed by Papri: 0.
+- Still open: 2.
 
 ## What Papri changed
 
-- Fixed: Some packages have known security holes.
-  - What changed: Several dependencies in requirements.txt have known security vulnerabilities. Updating the version specifiers to the safe versions listed in the evidence resolves these issues.
-  - Files changed: backend/requirements.txt
-  - Where: branch papri/fixes-test-65-ac2u, pull request 3.
-  - Tested: not yet. Press Test this fix.
-  - Now: saved on a new branch, with a pull request.
+Nothing yet. Papri changes your code only after you accept a fix and save it to GitHub.
 
 ## Every problem
 
@@ -26,23 +21,21 @@ Test #65, 06 December 2026.
 - How urgent: fix soon.
 - Page: http://127.0.0.1:3000/
 - What happened: 6 packages your app installs have published security problems (worst hole: unknown). Updating them closes the holes.
-- Suggested fix: Several dependencies in requirements.txt have known security vulnerabilities. Updating the version specifiers to the safe versions listed in the evidence resolves these issues.
-- Files: backend/requirements.txt
-- Status: saved on a new branch, with a pull request, pull request 3
+- Suggested fix: All listed packages in requirements.txt are already pinned to the safe versions indicated in the evidence, so no changes are needed.
+- Status: no fix could be suggested
 
 ## 2. The page itself answers 404 (major)
 
 - How urgent: fix soon.
 - Page: http://127.0.0.1:3000/
 - What happened: GET http://127.0.0.1:3000/ 404
-- Suggested fix: The backend had no handler for the root path, so requests to '/' returned a 404. Adding a simple route that serves the frontend’s index.html resolves the issue.
+- Suggested fix: The root route was duplicated with a health route decorator, causing FastAPI to register the wrong handler for ‘/’, leading to a 404. The fix removes the duplicate ‘/health’ decorator from the index handler and defines a separate health endpoint.
 - Files: backend/main.py
 - Status: being saved
 
 ## What to do next
 
-- Fix the 1 serious problem first: open them in Fixes and code and ask Papri for a fix.
-- Test the 1 saved fix: press Test this fix.
+- Fix the 2 serious problems first: open them in Fixes and code and ask Papri for a fix.
 - Test again after your next change, so new problems are caught early.
 
 ## Ready for more users?

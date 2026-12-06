@@ -39,9 +39,13 @@ app.include_router(payments.router, prefix="/payments", tags=["payments"])
 socket_app = socketio.ASGIApp(sio, other_asgi_app=app, socketio_path="ws/socket.io")
 
 # ─── Health ───────────────────────────────────────────────
-@app.get("/health")
 @app.get("/")
 async def index():
+
+# Health endpoint
+@app.get("/health")
+async def health():
+    return {"status": "ok", "version": "0.1.0"}
     from fastapi.responses import FileResponse
     import os, pathlib
     frontend_path = pathlib.Path(__file__).parent.parent / "frontend" / "index.html"
