@@ -39,7 +39,7 @@ app.include_router(payments.router, prefix="/payments", tags=["payments"])
 socket_app = socketio.ASGIApp(sio, other_asgi_app=app, socketio_path="ws/socket.io")
 
 # ─── Health ───────────────────────────────────────────────
-@app.get("/health")
+@app.get("/")
 async def health():
     return {"status": "ok", "version": "0.1.0"}
 
