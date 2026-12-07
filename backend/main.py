@@ -44,7 +44,7 @@ socket_app = socketio.ASGIApp(sio, other_asgi_app=app, socketio_path="ws/socket.
 async def index():
     from fastapi.responses import FileResponse
     import os, pathlib
-    frontend_path = pathlib.Path(__file__).parent.parent / "frontend" / "index.html"
+    frontend_path = pathlib.Path(__file__).resolve().parent.parent / "frontend" / "index.html"
     return FileResponse(str(frontend_path))
 async def health():
     return {"status": "ok", "version": "0.1.0"}
